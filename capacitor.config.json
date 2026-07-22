@@ -1,0 +1,12 @@
+{
+  "appId": "com.podcast.app",
+  "appName": "פוד קאס",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

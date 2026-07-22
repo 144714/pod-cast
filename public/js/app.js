@@ -16,7 +16,8 @@
   const modalBody = document.getElementById('modalBody');
 
   async function fetchJson(url) {
-    const res = await fetch(url);
+    const fullUrl = window.PodCastConfig?.apiUrl(url) || url;
+    const res = await fetch(fullUrl);
     if (!res.ok) throw new Error('Network error');
     return res.json();
   }
@@ -93,6 +94,10 @@
     return html;
   }
 
+  function mediaUrl(path) {
+    return window.PodCastConfig?.mediaUrl(path) || path;
+  }
+
   function renderGrid() {
     const filtered = getFiltered();
     episodeCount.textContent = `${filtered.length} פרקים`;
@@ -112,7 +117,7 @@
       <article class="episode-card glass" data-id="${ep.id}" style="animation-delay:${i * 0.05}s">
         <div class="episode-card-inner">
           ${ep.coverUrl
-            ? `<img class="episode-thumb" src="${ep.coverUrl}" alt="">`
+            ? `<img class="episode-thumb" src="${mediaUrl(ep.coverUrl)}" alt="">`
             : `<div class="episode-thumb-placeholder">${ep.episodeNumber || '♪'}</div>`}
           <div class="episode-meta">
             <span class="ep-num">${ep.episodeNumber ? 'פרק ' + ep.episodeNumber : ''}</span>
@@ -165,7 +170,7 @@
     desc.textContent = [ratingStr, dateStr, ep.description || ''].filter(Boolean).join(' · ');
     playBtn.style.display = '';
     if (ep.coverUrl) {
-      cover.src = ep.coverUrl;
+      cover.src = mediaUrl(ep.coverUrl);
       cover.classList.remove('hidden');
       placeholder.classList.add('hidden');
     } else {

@@ -69,7 +69,7 @@
 
   async function loadRequests() {
     try {
-      const requests = await fetch('/api/requests').then(r => r.json());
+      const requests = await fetch(window.PodCastConfig.apiUrl('/api/requests')).then(r => r.json());
       renderList(requests);
     } catch {
       list.innerHTML = '<p class="requests-empty">שגיאה בטעינת בקשות</p>';
@@ -78,7 +78,7 @@
 
   async function loadCategories() {
     try {
-      const episodes = await fetch('/api/episodes').then(r => r.json());
+      const episodes = await fetch(window.PodCastConfig.apiUrl('/api/episodes')).then(r => r.json());
       const cats = [...new Set(episodes.map(e => e.category).filter(Boolean))];
       document.getElementById('reqCategoryList').innerHTML =
         cats.map(c => `<option value="${escapeHtml(c)}">`).join('');

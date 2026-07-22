@@ -7,6 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>פוד קאס</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
@@ -332,6 +335,17 @@
 
   <audio id="audio" preload="metadata"></audio>
 
+  <div class="server-setup hidden" id="serverSetup">
+    <div class="server-setup-box glass">
+      <h2>חיבור לשרת</h2>
+      <p>הזן את כתובת השרver שלך (מ-Render):</p>
+      <input type="url" id="serverUrlInput" placeholder="https://pod-cast.onrender.com">
+      <button type="button" id="serverUrlSave" class="btn-primary full">שמור והמשך</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/native-init.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/effects.js"></script>

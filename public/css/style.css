@@ -1003,6 +1003,38 @@ body.modal-open { overflow: hidden; }
 .form-msg.success { color: #22c55e; }
 .form-msg.error { color: #ef4444; }
 
+.server-setup {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.server-setup-box {
+  max-width: 360px;
+  width: 100%;
+  padding: 28px;
+  text-align: center;
+}
+
+.server-setup-box h2 { margin-bottom: 10px; }
+.server-setup-box p { color: var(--text-muted); margin-bottom: 16px; font-size: 0.9rem; }
+
+.server-setup-box input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  font-family: var(--font);
+  margin-bottom: 16px;
+}
+
 .auth-title {
   text-align: center;
   font-size: 1.25rem;

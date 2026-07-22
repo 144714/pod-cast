@@ -14,7 +14,8 @@
   }
 
   async function api(url, opts = {}) {
-    const res = await fetch(url, {
+    const fullUrl = window.PodCastConfig?.apiUrl(url) || url;
+    const res = await fetch(fullUrl, {
       ...opts,
       headers: { ...headers(!opts.body || typeof opts.body === 'string'), ...opts.headers }
     });

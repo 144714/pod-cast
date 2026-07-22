@@ -115,11 +115,11 @@
     if (index < 0 || index >= episodes.length) return;
     currentIndex = index;
     const ep = episodes[index];
-    audio.src = ep.audioUrl;
+    audio.src = window.PodCastConfig?.mediaUrl(ep.audioUrl) || ep.audioUrl;
     playerTitle.textContent = ep.title;
     playerEpisodeNum.textContent = ep.episodeNumber ? `#${ep.episodeNumber}` : '';
     if (ep.coverUrl) {
-      playerCover.src = ep.coverUrl;
+      playerCover.src = window.PodCastConfig?.mediaUrl(ep.coverUrl) || ep.coverUrl;
       playerCover.style.display = 'block';
     } else {
       playerCover.style.display = 'none';
