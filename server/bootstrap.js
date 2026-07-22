@@ -16,17 +16,21 @@ function bootstrap() {
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
   }
 
+  const adminHash = hashPassword(process.env.ADMIN_PASSWORD || 'admin123');
   const settings = readJson('settings.json', null);
   if (!settings) {
     writeJson('settings.json', {
       appName: 'פוד קאס',
       tagline: 'הפודקאסטים שלך – בטכנולוגיה של מחר',
-      adminPasswordHash: hashPassword(process.env.ADMIN_PASSWORD || 'admin123'),
+      adminPasswordHash: adminHash,
       accentColor: '#00f0ff',
       secondaryColor: '#a855f7',
       socialLinks: { website: '', spotify: '', youtube: '' },
       featuredEpisodeId: null
     });
+  } else if (process.env.ADMIN_PASSWORD) {
+    settings.adminPasswordHash = adminHash;
+    writeJson('settings.json', settings);
   }
 
   const episodes = readJson('episodes.json', null);

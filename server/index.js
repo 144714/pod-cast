@@ -24,6 +24,16 @@ const adminSessions = new Map();
 const SESSION_MS = 8 * 60 * 60 * 1000;
 
 app.use(express.json({ limit: '2mb' }));
+
+// APK (Capacitor) loads from localhost and calls Render – needs CORS
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-User-Token, X-Admin-Token');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 app.use(express.static(PUBLIC));
 
 const audioStorage = multer.diskStorage({

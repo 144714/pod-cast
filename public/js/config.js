@@ -5,17 +5,23 @@
    * לפני בניית APK – שים כאן את כתובת השרת ב-Render:
    * לדוגמה: 'https://pod-cast.onrender.com'
    */
-  const PRODUCTION_API = '';
+  const PRODUCTION_API = 'https://pod-cast.onrender.com';
 
   function isNativeApp() {
     return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   }
 
+  function isLocalShell() {
+    const host = window.location.hostname;
+    return host === 'localhost' || host === '127.0.0.1';
+  }
+
   function getApiBase() {
-    if (!isNativeApp()) return '';
     const saved = localStorage.getItem('podcast_api_base');
     if (saved) return saved.replace(/\/$/, '');
-    if (PRODUCTION_API) return PRODUCTION_API.replace(/\/$/, '');
+    if (!PRODUCTION_API) return '';
+    const production = PRODUCTION_API.replace(/\/$/, '');
+    if (isNativeApp() || isLocalShell()) return production;
     return '';
   }
 
@@ -41,7 +47,7 @@
     },
 
     needsServerSetup() {
-      return isNativeApp() && !getApiBase();
+      return (isNativeApp() || isLocalShell()) && !getApiBase();
     }
   };
 })();

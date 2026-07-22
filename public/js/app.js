@@ -15,11 +15,22 @@
   const modal = document.getElementById('episodeModal');
   const modalBody = document.getElementById('modalBody');
 
-  async function fetchJson(url) {
+  async function fetchJson(url, retries = 3) {
     const fullUrl = window.PodCastConfig?.apiUrl(url) || url;
-    const res = await fetch(fullUrl);
-    if (!res.ok) throw new Error('Network error');
-    return res.json();
+    let lastErr;
+    for (let attempt = 0; attempt < retries; attempt++) {
+      try {
+        const res = await fetch(fullUrl);
+        if (!res.ok) throw new Error('Network error');
+        return res.json();
+      } catch (err) {
+        lastErr = err;
+        if (attempt < retries - 1) {
+          await new Promise(r => setTimeout(r, 12000));
+        }
+      }
+    }
+    throw lastErr;
   }
 
   function applyTheme(s) {
@@ -370,7 +381,8 @@
       renderGrid();
     } catch (err) {
       console.error(err);
-      document.getElementById('heroSub').textContent = 'שגיאה בטעינה – ודא שהשרת פועל';
+      document.getElementById('heroSub').textContent =
+        'שגיאה בטעינה – המתן דקה ורענן (Render מתעורר) או ודא שיש אינטרנט';
     }
   }
 
