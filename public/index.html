@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#050810">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>פוד קאס</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="mesh-gradient" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/>
+            <circle cx="24" cy="24" r="8" fill="currentColor"/>
+            <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-name" id="appName">פוד קאס</span>
+          <span class="logo-tag" id="appTagline">הפודקאסטים שלך</span>
+        </span>
+      </a>
+      <nav class="nav nav-header">
+        <button class="nav-btn active" data-filter="all" data-nav-filter="all">הכל</button>
+        <div id="categoryNavHeader" class="category-nav"></div>
+      </nav>
+      <div class="header-actions">
+        <button class="user-btn" id="userBtn" title="פרופיל">
+          <span class="user-avatar" id="userAvatar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="user-btn-text">
+            <span id="userBtnLabel">התחברות</span>
+            <small id="userBtnSub">מנוי / אורח</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- View: Home -->
+    <div class="app-view active" id="viewHome">
+    <section class="hero" id="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          LIVE PODCAST
+        </div>
+        <h1 class="hero-title" id="heroTitle">פוד קאס</h1>
+        <p class="hero-sub" id="heroSub">הפודקאסטים שלך – בטכנולוגיה של מחר</p>
+        <div class="hero-player glass" id="featuredPlayer">
+          <div class="hero-cover-wrap">
+            <img id="featuredCover" src="" alt="" class="hero-cover hidden">
+            <div class="hero-cover-placeholder" id="featuredPlaceholder">
+              <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="10" fill="currentColor"/></svg>
+            </div>
+            <div class="cover-ring"></div>
+          </div>
+          <div class="hero-info">
+            <span class="episode-label">פרק מומלץ</span>
+            <h2 id="featuredTitle">טוען...</h2>
+            <p id="featuredDesc"></p>
+            <button class="btn-play-hero" id="featuredPlay">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span>השמע עכשיו</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <canvas id="waveform" class="hero-waveform" aria-hidden="true"></canvas>
+    </section>
+    </div>
+
+    <!-- View: Episodes -->
+    <div class="app-view" id="viewEpisodes">
+    <section class="episodes-section app-page">
+      <div class="page-top">
+        <div class="search-wrap search-page">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="search" id="searchInput" placeholder="חיפוש פרקים..." autocomplete="off">
+        </div>
+        <nav class="nav nav-page">
+          <button class="nav-btn active" data-filter="all">הכל</button>
+          <div id="categoryNav" class="category-nav"></div>
+        </nav>
+      </div>
+      <div class="section-head">
+        <h2 class="section-title">
+          <span class="title-accent">//</span> כל הפרקים
+        </h2>
+        <span class="episode-count" id="episodeCount">0 פרקים</span>
+      </div>
+      <div class="episodes-grid" id="episodesGrid"></div>
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🎙️</div>
+        <h3>אין פרקים עדיין</h3>
+        <p>העלה פרקים דרך ממשק הניהול</p>
+        <a href="admin.html" class="btn-primary">לממשק הניהול</a>
+      </div>
+    </section>
+    </div>
+
+    <!-- View: Requests -->
+    <div class="app-view" id="viewRequests">
+      <section class="requests-page app-page">
+        <div class="page-intro glass">
+          <span class="page-intro-icon">💡</span>
+          <h2>בקש פודקאסט חדש</h2>
+          <p>יש נושא שמעניין אותך? כתוב לנו ונשקול להפיק פרק עליו</p>
+        </div>
+
+        <form id="requestForm" class="request-form glass">
+          <div class="form-group">
+            <label for="reqTopic">נושא הפודקאסט *</label>
+            <input type="text" id="reqTopic" required placeholder="למשל: טכנולוגיה ושבת" minlength="3">
+          </div>
+          <div class="form-group">
+            <label for="reqCategory">קטגוריה</label>
+            <input type="text" id="reqCategory" placeholder="כללי" list="reqCategoryList">
+            <datalist id="reqCategoryList"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="reqDesc">למה כדאי לעשות על זה פרק? *</label>
+            <textarea id="reqDesc" rows="4" required placeholder="ספר לנו מה מעניין אותך בנושא, אילו שאלות יש לך..." minlength="10"></textarea>
+          </div>
+          <p class="request-login-hint hidden" id="requestLoginHint">יש להתחבר כדי לשלוח בקשה</p>
+          <button type="submit" class="btn-primary full" id="requestSubmitBtn">שלח בקשה לניהול</button>
+          <p class="form-msg hidden" id="requestMsg"></p>
+        </form>
+
+        <div class="requests-section">
+          <h3 class="section-title-sm">בקשות מהקהילה</h3>
+          <div id="requestsList" class="requests-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- View: Profile -->
+    <div class="app-view" id="viewProfile">
+      <section class="profile-page app-page">
+        <div class="profile-header glass">
+          <div class="profile-avatar-lg" id="profileAvatar">👤</div>
+          <h2 id="profileName">ברוכים הבאים</h2>
+          <p id="profileStatus">התחבר כדי לדרג, לבקר ולהגיב</p>
+        </div>
+
+        <div id="profileLoggedOut" class="profile-actions">
+          <button class="profile-card glass" id="openLogin">
+            <span class="profile-card-icon">🔑</span>
+            <div>
+              <strong>התחברות</strong>
+              <small>יש לך חשבון מנוי</small>
+            </div>
+          </button>
+          <button class="profile-card glass" id="openRegister">
+            <span class="profile-card-icon">✨</span>
+            <div>
+              <strong>הרשמה</strong>
+              <small>צור חשבון מנוי חדש</small>
+            </div>
+          </button>
+          <button class="profile-card glass accent" id="openGuest">
+            <span class="profile-card-icon">👋</span>
+            <div>
+              <strong>המשך כאורח</strong>
+              <small>ללא סיסמה – גישה מהירה</small>
+            </div>
+          </button>
+        </div>
+
+        <div id="profileLoggedIn" class="profile-logged-in hidden">
+          <div class="profile-stats glass">
+            <div class="profile-stat">
+              <span class="profile-stat-val" id="profileListenMin">0</span>
+              <span class="profile-stat-label">דקות האזנה</span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat-val" id="profileEpisodes">0</span>
+              <span class="profile-stat-label">פרקים</span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat-val" id="profileType">–</span>
+              <span class="profile-stat-label">סוג חשבון</span>
+            </div>
+          </div>
+          <button class="btn-secondary full" id="profileLogout">התנתק</button>
+          <a href="admin.html" class="admin-link-profile">ניהול האפליקציה ←</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="app-bottom-nav glass" aria-label="ניווט ראשי">
+    <button class="bottom-nav-item active" data-view="home">
+      <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
+      <span>בית</span>
+    </button>
+    <button class="bottom-nav-item" data-view="episodes">
+      <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z" fill="currentColor"/></svg>
+      <span>פרקים</span>
+    </button>
+    <button class="bottom-nav-item" data-view="requests">
+      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-4 12.7V17a1 1 0 001 1h6a1 1 0 001-1v-2.3A7 7 0 0012 2zm1 14h-2v-1.08A5.01 5.01 0 017 9a5 5 0 0110 0 5.01 5.01 0 01-4 5.92V16z" fill="currentColor"/></svg>
+      <span>בקשות</span>
+    </button>
+    <button class="bottom-nav-item" data-view="profile">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/></svg>
+      <span>פרופיל</span>
+    </button>
+  </nav>
+
+  <footer class="player-bar glass" id="playerBar">
+    <div class="player-visualizer">
+      <canvas id="miniVisualizer" aria-hidden="true"></canvas>
+    </div>
+    <div class="player-cover-sm">
+      <img id="playerCover" src="" alt="">
+    </div>
+    <div class="player-info">
+      <span class="player-episode-num" id="playerEpisodeNum"></span>
+      <span class="player-title" id="playerTitle">בחר פרק להשמעה</span>
+    </div>
+    <div class="player-controls">
+      <button class="ctrl-btn" id="btnPrev" title="פרק קודם" disabled>
+        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" fill="currentColor"/></svg>
+      </button>
+      <button class="ctrl-btn skip" id="btnSkipBack" title="-15 שניות">
+        <span>15</span>
+      </button>
+      <button class="ctrl-btn play-main" id="btnPlay" title="השמע/השהה">
+        <svg class="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="icon-pause hidden" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/></svg>
+      </button>
+      <button class="ctrl-btn skip" id="btnSkipForward" title="+30 שניות">
+        <span>30</span>
+      </button>
+      <button class="ctrl-btn" id="btnNext" title="פרק הבא" disabled>
+        <svg viewBox="0 0 24 24"><path d="M16 18h2V6h-2v12zm-11-7l8.5-6v12z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="player-progress-wrap">
+      <span class="time" id="timeCurrent">0:00</span>
+      <div class="progress-track" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-thumb" id="progressThumb"></div>
+      </div>
+      <span class="time" id="timeTotal">0:00</span>
+    </div>
+    <div class="player-extra">
+      <button class="ctrl-btn small" id="btnSpeed" title="מהירות">1×</button>
+      <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1" step="0.01" value="1" title="עוצמת קול">
+    </div>
+  </footer>
+  </div><!-- /.app-shell -->
+
+  <div class="episode-modal hidden" id="episodeModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content glass modal-wide">
+      <button class="modal-close" id="modalClose" aria-label="סגור">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="auth-modal hidden" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="authBackdrop"></div>
+    <div class="modal-content glass auth-modal-content">
+      <button class="modal-close" id="authClose" aria-label="סגור">&times;</button>
+      <h2 class="auth-title">ברוכים הבאים לפוד קאס</h2>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">התחברות</button>
+        <button class="auth-tab" data-auth-tab="register">הרשמה</button>
+        <button class="auth-tab" data-auth-tab="guest">כאורח</button>
+      </div>
+      <form id="authLoginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">אימייל</label>
+          <input type="email" id="loginEmail" required placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">סיסמה</label>
+          <input type="password" id="loginPassword" required placeholder="••••••">
+        </div>
+        <button type="submit" class="btn-primary full">התחבר</button>
+      </form>
+      <form id="authRegisterForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="regName">שם תצוגה</label>
+          <input type="text" id="regName" required placeholder="השם שלך" minlength="2">
+        </div>
+        <div class="form-group">
+          <label for="regEmail">אימייל</label>
+          <input type="email" id="regEmail" required placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="regPassword">סיסמה</label>
+          <input type="password" id="regPassword" required placeholder="לפחות 6 תווים" minlength="6">
+        </div>
+        <button type="submit" class="btn-primary full">הירשם כמנוי</button>
+      </form>
+      <form id="authGuestForm" class="auth-form hidden">
+        <p class="auth-guest-desc">היכנס כאורח כדי לדרג, לבקר ולהגיב – ללא סיסמה</p>
+        <div class="form-group">
+          <label for="guestName">שם (אופציונלי)</label>
+          <input type="text" id="guestName" placeholder="אורח">
+        </div>
+        <button type="submit" class="btn-primary full">המשך כאורח</button>
+      </form>
+      <p class="auth-error hidden" id="authError"></p>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/requests.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ניהול – פוד קאס</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card glass">
+      <div class="login-logo">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="8" fill="currentColor"/></svg>
+        <h1>פוד קאס</h1>
+        <p>ממשק ניהול</p>
+      </div>
+      <form id="loginForm">
+        <label for="password">סיסמת מנהל</label>
+        <input type="password" id="password" placeholder="הזן סיסמה" required autocomplete="current-password">
+        <p class="login-hint">סיסמה ברירת מחדל: admin123</p>
+        <button type="submit" class="btn-submit">כניסה</button>
+        <p class="login-error hidden" id="loginError"></p>
+      </form>
+      <a href="/" class="back-link">← חזרה לאפליקציה</a>
+    </div>
+  </div>
+
+  <div id="adminApp" class="admin-app hidden">
+    <aside class="sidebar glass">
+      <div class="sidebar-head">
+        <span class="sidebar-logo">פוד קאס</span>
+        <span class="sidebar-badge">ADMIN</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/></svg>
+          לוח בקרה
+        </button>
+        <button class="sidebar-link" data-tab="episodes">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z" fill="currentColor"/></svg>
+          פרקים
+        </button>
+        <button class="sidebar-link" data-tab="upload">
+          <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z" fill="currentColor"/></svg>
+          העלאה
+        </button>
+        <button class="sidebar-link" data-tab="users">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/></svg>
+          מנויים
+        </button>
+        <button class="sidebar-link" data-tab="reviews">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="currentColor"/></svg>
+          ביקורות
+        </button>
+        <button class="sidebar-link" data-tab="comments">
+          <svg viewBox="0 0 24 24"><path d="M21.99 4c0-1.1-.89-2-1.99-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4-.01-18z" fill="currentColor"/></svg>
+          תגובות
+        </button>
+        <button class="sidebar-link" data-tab="requests">
+          <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-4 12.7V17a1 1 0 001 1h6a1 1 0 001-1v-2.3A7 7 0 0012 2z" fill="currentColor"/></svg>
+          בקשות פודקאסט
+        </button>
+        <button class="sidebar-link" data-tab="settings">
+          <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 010-1.88l2.03-1.58a.5.5 0 00.12-.64l-1.92-3.32a.5.5 0 00-.6-.22l-2.39.96a7.28 7.28 0 00-1.63-.94l-.36-2.54a.5.5 0 00-.5-.42h-3.84a.5.5 0 00-.5.42l-.36 2.54a7.28 7.28 0 00-1.63.94l-2.39-.96a.5.5 0 00-.6.22L2.74 8.84a.5.5 0 00.12.64l2.03 1.58a7.07 7.07 0 010 1.88l-2.03 1.58a.5.5 0 00-.12.64l1.92 3.32a.5.5 0 00.6.22l2.39-.96c.5.39 1.05.71 1.63.94l.36 2.54a.5.5 0 00.5.42h3.84a.5.5 0 00.5-.42l.36-2.54c.58-.23 1.13-.55 1.63-.94l2.39.96a.5.5 0 00.6-.22l1.92-3.32a.5.5 0 00-.12-.64l-2.03-1.58zM12 15.5A3.5 3.5 0 1112 8a3.5 3.5 0 010 7.5z" fill="currentColor"/></svg>
+          הגדרות
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="/" class="sidebar-link">← חזרה לאפליקציה</a>
+        <button class="sidebar-link logout" id="logoutBtn">יציאה</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <h2 id="pageTitle">לוח בקרה</h2>
+        <div class="header-user">
+          <span class="status-dot"></span>
+          מחובר
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card glass">
+            <span class="stat-value" id="statTotal">0</span>
+            <span class="stat-label">סה"כ פרקים</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-value accent" id="statPublished">0</span>
+            <span class="stat-label">מפורסמים</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-value muted" id="statDraft">0</span>
+            <span class="stat-label">טיוטות</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-value" id="statCategories">0</span>
+            <span class="stat-label">קטגוריות</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-value accent" id="statMembers">0</span>
+            <span class="stat-label">מנויים</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-value" id="statReviews">0</span>
+            <span class="stat-label">ביקורות</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-value" id="statComments">0</span>
+            <span class="stat-label">תגובות</span>
+          </div>
+          <div class="stat-card glass">
+            <span class="stat-value accent" id="statRequests">0</span>
+            <span class="stat-label">בקשות פודקאסט</span>
+          </div>
+        </div>
+        <div class="panel glass">
+          <h3>פרקים אחרונים</h3>
+          <div id="recentEpisodes" class="recent-list"></div>
+        </div>
+      </section>
+
+      <!-- Episodes list -->
+      <section class="tab-panel" id="tab-episodes">
+        <div class="panel-actions">
+          <button class="btn-primary" id="newEpisodeBtn">+ פרק חדש</button>
+        </div>
+        <div class="episodes-table-wrap glass">
+          <table class="episodes-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>כותרת</th>
+                <th>קטגוריה</th>
+                <th>סטטוס</th>
+                <th>תאריך העלאה</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="episodesTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Upload / Edit -->
+      <section class="tab-panel" id="tab-upload">
+        <form id="episodeForm" class="form-panel glass">
+          <h3 id="formTitle">העלאת פרק חדש</h3>
+          <input type="hidden" id="editId">
+          <p class="upload-date-info hidden" id="uploadDateInfo"></p>
+
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="epTitle">כותרת הפרק *</label>
+              <input type="text" id="epTitle" required placeholder="שם הפרק">
+            </div>
+            <div class="form-group">
+              <label for="epNumber">מספר פרק</label>
+              <input type="number" id="epNumber" min="1" placeholder="1">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="epDesc">תיאור</label>
+            <textarea id="epDesc" rows="4" placeholder="תיאור הפרק..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="epCategory">קטגוריה</label>
+              <input type="text" id="epCategory" placeholder="כללי" list="categoryList">
+              <datalist id="categoryList"></datalist>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="epPublished" checked>
+                <span>פרסם מיד</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="upload-zones">
+            <div class="upload-zone" id="audioZone">
+              <input type="file" id="audioFile" accept=".mp3,.m4a,.wav,.ogg,.aac,.flac" hidden>
+              <div class="upload-icon">🎵</div>
+              <p>גרור קובץ אודיו או <button type="button" class="link-btn" id="pickAudio">בחר קובץ</button></p>
+              <span class="upload-hint">MP3, M4A, WAV – עד 200MB</span>
+              <div class="upload-preview hidden" id="audioPreview"></div>
+              <div class="upload-progress hidden" id="audioProgress">
+                <div class="progress-bar"><div class="progress-bar-fill" id="audioProgressFill"></div></div>
+                <span id="audioProgressText">0%</span>
+              </div>
+            </div>
+
+            <div class="upload-zone" id="coverZone">
+              <input type="file" id="coverFile" accept=".jpg,.jpeg,.png,.webp,.gif" hidden>
+              <div class="upload-icon">🖼️</div>
+              <p>תמונת כיסוי או <button type="button" class="link-btn" id="pickCover">בחר תמונה</button></p>
+              <span class="upload-hint">JPG, PNG, WEBP – עד 10MB</span>
+              <div class="cover-preview hidden" id="coverPreview">
+                <img id="coverPreviewImg" alt="">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="saveEpisodeBtn">שמור פרק</button>
+            <button type="button" class="btn-secondary hidden" id="cancelEditBtn">ביטול</button>
+          </div>
+          <p class="form-msg hidden" id="formMsg"></p>
+        </form>
+      </section>
+
+      <!-- Settings -->
+      <section class="tab-panel" id="tab-users">
+        <div class="episodes-table-wrap glass">
+          <table class="episodes-table">
+            <thead>
+              <tr>
+                <th>שם</th>
+                <th>סוג</th>
+                <th>אימייל</th>
+                <th>האזנה (דק')</th>
+                <th>הרגלים</th>
+                <th>סטטוס</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+        <div class="panel glass hidden" id="userHabitsPanel">
+          <h3 id="userHabitsTitle">הרגלי משתמש</h3>
+          <pre id="userHabitsContent" class="habits-pre"></pre>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-reviews">
+        <div class="episodes-table-wrap glass">
+          <table class="episodes-table">
+            <thead>
+              <tr>
+                <th>משתמש</th>
+                <th>פרק</th>
+                <th>דירוג</th>
+                <th>ביקורת</th>
+                <th>תאריך</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="reviewsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-comments">
+        <div class="episodes-table-wrap glass">
+          <table class="episodes-table">
+            <thead>
+              <tr>
+                <th>משתמש</th>
+                <th>פרק</th>
+                <th>תגובה</th>
+                <th>תאריך</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="commentsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-requests">
+        <div class="panel-actions">
+          <span class="panel-hint" id="requestsPendingHint"></span>
+        </div>
+        <div class="episodes-table-wrap glass">
+          <table class="episodes-table">
+            <thead>
+              <tr>
+                <th>נושא</th>
+                <th>מבקש</th>
+                <th>קטגוריה</th>
+                <th>תיאור</th>
+                <th>סטטוס</th>
+                <th>תאריך</th>
+                <th>פעולות</th>
+              </tr>
+            </thead>
+            <tbody id="requestsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-settings">
+        <form id="settingsForm" class="form-panel glass">
+          <h3>הגדרות אפליקציה</h3>
+
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="setAppName">שם האפליקציה</label>
+              <input type="text" id="setAppName">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="setTagline">תת-כותרת</label>
+            <input type="text" id="setTagline">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="setAccent">צבע ראשי</label>
+              <input type="color" id="setAccent">
+            </div>
+            <div class="form-group">
+              <label for="setSecondary">צבע משני</label>
+              <input type="color" id="setSecondary">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="setFeatured">פרק מומלץ</label>
+            <select id="setFeatured">
+              <option value="">אוטומטי (הפרק האחרון)</option>
+            </select>
+          </div>
+
+          <hr class="divider">
+
+          <h4>שינוי סיסמה</h4>
+          <div class="form-group">
+            <label for="setNewPassword">סיסמה חדשה</label>
+            <input type="password" id="setNewPassword" placeholder="השאר ריק ללא שינוי" minlength="4">
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">שמור הגדרות</button>
+          </div>
+          <p class="form-msg hidden" id="settingsMsg"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Delete confirm -->
+  <div class="confirm-modal hidden" id="deleteModal">
+    <div class="confirm-backdrop"></div>
+    <div class="confirm-box glass">
+      <h3>מחיקת פרק</h3>
+      <p>האם למחוק את הפרק? פעולה זו לא ניתנת לביטול.</p>
+      <div class="confirm-actions">
+        <button class="btn-danger" id="confirmDelete">מחק</button>
+        <button class="btn-secondary" id="cancelDelete">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

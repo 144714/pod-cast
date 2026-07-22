@@ -1,0 +1,18 @@
+{
+  "name": "pod-cast",
+  "version": "1.0.0",
+  "description": "פוד קאס – אפליקציית השמעת פודקאסטים",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1",
+    "uuid": "^11.0.0"
+  }
+}
