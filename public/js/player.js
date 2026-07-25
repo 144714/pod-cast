@@ -39,13 +39,18 @@
 
   function setupAnalyser() {
     if (audioCtx) return;
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    analyser = audioCtx.createAnalyser();
-    analyser.fftSize = 128;
-    sourceNode = audioCtx.createMediaElementSource(audio);
-    sourceNode.connect(analyser);
-    analyser.connect(audioCtx.destination);
-    drawMiniViz();
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      sourceNode = audioCtx.createMediaElementSource(audio);
+      sourceNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      drawMiniViz();
+    } catch (err) {
+      console.warn('Visualizer disabled:', err);
+      audioCtx = null;
+    }
   }
 
   function drawMiniViz() {
@@ -115,6 +120,7 @@
     if (index < 0 || index >= episodes.length) return;
     currentIndex = index;
     const ep = episodes[index];
+    audio.crossOrigin = 'anonymous';
     audio.src = window.PodCastConfig?.mediaUrl(ep.audioUrl) || ep.audioUrl;
     playerTitle.textContent = ep.title;
     playerEpisodeNum.textContent = ep.episodeNumber ? `#${ep.episodeNumber}` : '';
@@ -129,7 +135,10 @@
     btnNext.disabled = index >= episodes.length - 1;
     setupAnalyser();
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    audio.play().catch(() => {});
+    audio.play().catch(err => {
+      console.error('Playback failed:', err);
+      playerTitle.textContent = 'שגיאה בהשמעה – נסה שוב';
+    });
     updatePlayButton(true);
     highlightCard();
     drawMiniViz();

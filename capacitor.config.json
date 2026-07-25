@@ -3,6 +3,7 @@
   "appName": "פוד קאס",
   "webDir": "public",
   "server": {
+    "url": "https://pod-cast.onrender.com",
     "androidScheme": "https",
     "cleartext": true
   },

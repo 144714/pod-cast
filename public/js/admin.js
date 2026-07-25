@@ -21,7 +21,8 @@
   }
 
   async function api(url, opts = {}) {
-    const res = await fetch(url, { ...opts, headers: { ...headers(!opts.body || typeof opts.body === 'string'), ...opts.headers } });
+    const fullUrl = window.PodCastConfig?.apiUrl(url) || url;
+    const res = await fetch(fullUrl, { ...opts, headers: { ...headers(!opts.body || typeof opts.body === 'string'), ...opts.headers } });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'שגיאה');
     return data;
@@ -32,7 +33,7 @@
       const xhr = new XMLHttpRequest();
       const form = new FormData();
       form.append(field, file);
-      xhr.open('POST', endpoint);
+      xhr.open('POST', window.PodCastConfig?.apiUrl(endpoint) || endpoint);
       xhr.setRequestHeader('X-Admin-Token', token);
       xhr.upload.onprogress = e => {
         if (e.lengthComputable && onProgress) onProgress(Math.round((e.loaded / e.total) * 100));

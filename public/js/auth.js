@@ -15,13 +15,22 @@
 
   async function api(url, opts = {}) {
     const fullUrl = window.PodCastConfig?.apiUrl(url) || url;
-    const res = await fetch(fullUrl, {
-      ...opts,
-      headers: { ...headers(!opts.body || typeof opts.body === 'string'), ...opts.headers }
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'שגיאה');
-    return data;
+    let lastErr;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await fetch(fullUrl, {
+          ...opts,
+          headers: { ...headers(!opts.body || typeof opts.body === 'string'), ...opts.headers }
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'שגיאה');
+        return data;
+      } catch (err) {
+        lastErr = err;
+        if (attempt < 2) await new Promise(r => setTimeout(r, 8000));
+      }
+    }
+    throw lastErr;
   }
 
   function notify() {
@@ -89,10 +98,10 @@
     notify();
   }
 
-  function requireAuth(action) {
+  function requireAuth(action, options = {}) {
     if (currentUser) return true;
-    window.PodCastNav?.switchView('profile');
-    window.PodCastAuth.openModal(action);
+    if (!options.keepView) window.PodCastNav?.switchView('profile');
+    openModal(action);
     return false;
   }
 
@@ -122,17 +131,45 @@
   let pendingAction = null;
   const authModal = document.getElementById('authModal');
   const authError = document.getElementById('authError');
+  const profileAuthHost = document.getElementById('profileAuthHost');
+  const profileLoggedOut = document.getElementById('profileLoggedOut');
+  const useInlineAuth = document.documentElement.classList.contains('lite-ui');
+
+  function setupInlineAuth() {
+    if (!useInlineAuth || !profileAuthHost || !authModal) return;
+    authModal.classList.add('auth-inline');
+    authModal.querySelector('.modal-backdrop')?.remove();
+    profileAuthHost.appendChild(authModal);
+  }
 
   function openModal(afterAction) {
     pendingAction = afterAction || null;
-    authModal.classList.remove('hidden');
     authError.classList.add('hidden');
+
+    if (useInlineAuth) {
+      window.PodCastNav?.switchView('profile');
+      profileLoggedOut?.classList.add('hidden');
+      profileAuthHost?.classList.remove('hidden');
+      authModal.classList.remove('hidden');
+      authModal.classList.add('auth-open');
+      return;
+    }
+
+    authModal.classList.remove('hidden');
     document.body.classList.add('modal-open');
   }
 
   function closeModal() {
-    authModal.classList.add('hidden');
     pendingAction = null;
+
+    if (useInlineAuth) {
+      authModal.classList.remove('auth-open');
+      profileAuthHost?.classList.add('hidden');
+      if (!currentUser) profileLoggedOut?.classList.remove('hidden');
+      return;
+    }
+
+    authModal.classList.add('hidden');
     document.body.classList.remove('modal-open');
   }
 
@@ -174,6 +211,8 @@
       if (profileAvatar) profileAvatar.textContent = initial;
       if (loggedOut) loggedOut.classList.add('hidden');
       if (loggedIn) loggedIn.classList.remove('hidden');
+      profileAuthHost?.classList.add('hidden');
+      authModal?.classList.remove('auth-open');
       if (profileType) profileType.textContent = user.isGuest ? 'אורח' : 'מנוי';
       const habits = user.habits || {};
       if (profileListenMin) profileListenMin.textContent = habits.totalListenMinutes || 0;
@@ -211,9 +250,18 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    setupInlineAuth();
+
     document.querySelectorAll('.auth-tab').forEach(tab => {
       tab.addEventListener('click', () => switchAuthTab(tab.dataset.authTab));
     });
+
+    const adminLink = document.querySelector('.admin-link-profile');
+    if (adminLink) {
+      const base = window.PodCastConfig?.apiBase;
+      adminLink.href = base ? base + '/admin.html' : 'admin.html';
+      if (base) adminLink.target = '_blank';
+    }
     document.getElementById('authClose')?.addEventListener('click', closeModal);
     document.getElementById('authBackdrop')?.addEventListener('click', closeModal);
 
@@ -267,6 +315,13 @@
         await guest(document.getElementById('guestName').value);
         onAuthSuccess();
       } catch (err) { showAuthError(err.message); }
+    });
+
+    authModal?.addEventListener('focusin', e => {
+      if (!document.documentElement.classList.contains('lite-ui')) return;
+      const t = e.target;
+      if (t.tagName !== 'INPUT' && t.tagName !== 'TEXTAREA') return;
+      setTimeout(() => t.scrollIntoView({ block: 'center', behavior: 'smooth' }), 350);
     });
 
     onChange(updateUserBtn);

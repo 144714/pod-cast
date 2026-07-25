@@ -30,7 +30,21 @@ body {
   overflow-x: hidden;
 }
 
-body.modal-open { overflow: hidden; }
+body.modal-open {
+  overflow: hidden;
+}
+
+button,
+.profile-card,
+.bottom-nav-item,
+.auth-tab,
+.ctrl-btn,
+.episode-play-btn,
+.btn-primary,
+.btn-secondary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 
 /* App shell – mobile frame */
 .app-shell {
@@ -1550,11 +1564,17 @@ body.modal-open { overflow: hidden; }
 .auth-modal .modal-backdrop {
   position: fixed;
   inset: 0;
+  z-index: 0;
+}
+
+.episode-modal .modal-content,
+.auth-modal .modal-content {
+  z-index: 2;
 }
 
 .modal-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: min(560px, 100%);
   width: 100%;
   border-radius: var(--radius-lg);
@@ -1565,8 +1585,7 @@ body.modal-open { overflow: hidden; }
 }
 
 .modal-backdrop {
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.85);
 }
 
 .auth-modal-content {
@@ -1604,13 +1623,11 @@ body.modal-open { overflow: hidden; }
   .hero-title { font-size: 2rem; }
   .hero-player { padding: 20px; gap: 20px; }
   .hero-cover-wrap { width: 140px; height: 140px; }
-  .episode-modal,
-  .auth-modal {
+  .episode-modal {
     align-items: flex-end;
     padding: 0;
   }
-  .episode-modal .modal-content,
-  .auth-modal .modal-content {
+  .episode-modal .modal-content {
     width: 100%;
     max-width: var(--app-max-w);
     border-radius: 24px 24px 0 0;
@@ -1631,4 +1648,80 @@ body.modal-open { overflow: hidden; }
     grid-template-columns: 1fr;
     gap: 12px;
   }
+}
+
+/* Mobile / APK – lighter UI for smooth touch response */
+.lite-ui #particles,
+.lite-ui #waveform,
+.lite-ui .scanlines {
+  display: none !important;
+}
+
+.lite-ui .mesh-gradient {
+  animation: none;
+  opacity: 0.6;
+}
+
+.lite-ui .glass,
+.lite-ui .header,
+.lite-ui .app-bottom-nav,
+.lite-ui .player-bar,
+.lite-ui .hero-player {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.lite-ui .episode-modal {
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+}
+
+.lite-ui .episode-modal .modal-content {
+  width: calc(100% - 24px) !important;
+  max-width: var(--app-max-w) !important;
+  border-radius: var(--radius-lg) !important;
+  animation: modalIn 0.2s ease !important;
+  max-height: 88vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lite-ui .auth-form input,
+.lite-ui .request-form input,
+.lite-ui .request-form textarea {
+  font-size: 16px;
+}
+
+.profile-auth-host {
+  margin-bottom: 16px;
+}
+
+.lite-ui .auth-modal.auth-inline {
+  position: static;
+  display: none;
+  inset: auto;
+  z-index: auto;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.lite-ui .auth-modal.auth-inline.auth-open {
+  display: block !important;
+}
+
+.lite-ui .auth-modal.auth-inline .modal-content {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 20px !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--bg-card);
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  box-shadow: none;
 }

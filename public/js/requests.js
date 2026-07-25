@@ -43,8 +43,21 @@
   function updateFormState() {
     const loggedIn = window.PodCastAuth?.isLoggedIn();
     if (loginHint) loginHint.classList.toggle('hidden', loggedIn);
-    if (submitBtn) submitBtn.disabled = false;
+    ['reqTopic', 'reqDesc', 'reqCategory'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = !loggedIn;
+    });
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = loggedIn ? 'שלח בקשה לניהול' : 'התחבר כדי לשלוח בקשה';
+    }
   }
+
+  submitBtn?.addEventListener('click', e => {
+    if (window.PodCastAuth?.isLoggedIn()) return;
+    e.preventDefault();
+    window.PodCastAuth.openModal();
+  });
 
   function renderList(requests) {
     if (!requests.length) {
@@ -87,7 +100,7 @@
 
   form?.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!window.PodCastAuth.requireAuth(() => form.requestSubmit())) return;
+    if (!window.PodCastAuth.requireAuth(() => form.requestSubmit(), { keepView: true })) return;
 
     const body = {
       topic: document.getElementById('reqTopic').value.trim(),

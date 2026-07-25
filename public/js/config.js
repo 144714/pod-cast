@@ -16,10 +16,20 @@
     return host === 'localhost' || host === '127.0.0.1';
   }
 
+  function isOnProductionHost() {
+    if (!PRODUCTION_API) return false;
+    try {
+      return window.location.hostname === new URL(PRODUCTION_API).hostname;
+    } catch {
+      return false;
+    }
+  }
+
   function getApiBase() {
     const saved = localStorage.getItem('podcast_api_base');
     if (saved) return saved.replace(/\/$/, '');
     if (!PRODUCTION_API) return '';
+    if (isOnProductionHost()) return '';
     const production = PRODUCTION_API.replace(/\/$/, '');
     if (isNativeApp() || isLocalShell()) return production;
     return '';
@@ -47,7 +57,11 @@
     },
 
     needsServerSetup() {
-      return (isNativeApp() || isLocalShell()) && !getApiBase();
+      return (isNativeApp() || isLocalShell()) && !isOnProductionHost() && !getApiBase();
     }
   };
+
+  if (isNativeApp() || isLocalShell() || window.matchMedia('(max-width: 520px)').matches) {
+    document.documentElement.classList.add('lite-ui');
+  }
 })();

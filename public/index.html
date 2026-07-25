@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, interactive-widget=resizes-content">
   <meta name="theme-color" content="#050810">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -192,6 +192,8 @@
           </button>
         </div>
 
+        <div id="profileAuthHost" class="profile-auth-host hidden"></div>
+
         <div id="profileLoggedIn" class="profile-logged-in hidden">
           <div class="profile-stats glass">
             <div class="profile-stat">
@@ -333,7 +335,7 @@
     </div>
   </div>
 
-  <audio id="audio" preload="metadata"></audio>
+  <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
 
   <div class="server-setup hidden" id="serverSetup">
     <div class="server-setup-box glass">
